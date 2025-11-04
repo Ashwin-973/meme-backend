@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from models import Post
 from datetime import datetime
 import platform
+from data import movies, quotes
 
 
 app = FastAPI()
@@ -25,6 +26,15 @@ posts = [
         timestamp=datetime.utcnow(),
     )
 ]
+
+@app.get("/movies")
+async def get_movies():
+    return movies
+
+@app.get("/quotes")
+async def get_quotes():
+    return quotes
+
 
 @app.get("/")
 async def greet():
@@ -71,6 +81,7 @@ async def alive():
         "os": osname,
         "uptime": 0
     }
+
 
 
 if __name__ == "__main__":
